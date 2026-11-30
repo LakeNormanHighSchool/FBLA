@@ -5,6 +5,8 @@
 //   calender/assets/style.css.
 // - App icon (Home Page card, appIcon key): the browser tab icon and the icon
 //   used when someone adds the site to their phone's home screen.
+// - Feedback link (Home Page card, feedbackUrl / hideFeedback): nav links
+//   marked data-feedback stay hidden unless a URL is set.
 // - Search engines: the tab/search title becomes "<page> | <site title>",
 //   and the Home Page card's siteDescription becomes the meta description.
 // Loaded in <head>; the last values seen are cached in localStorage and
@@ -12,6 +14,7 @@
 (function () {
   const CACHE_KEY = "club-site-theme";
   const ICON_CACHE_KEY = "club-site-icon";
+  const FEEDBACK_CACHE_KEY = "club-site-feedback";
   const isColor = (v) => typeof v === "string" && /^#[0-9a-f]{3,8}$/i.test(v);
   const root = document.documentElement;
 
@@ -49,7 +52,22 @@
     }
   }
 
+  // Shows the data-feedback nav links pointing at `url`, or hides them when
+  // there's none. Waits for the DOM, since this script runs in <head>.
+  function applyFeedback(url) {
+    const run = () => {
+      for (const a of document.querySelectorAll("a[data-feedback]")) {
+        if (url) a.href = url;
+        else a.removeAttribute("href");
+        a.hidden = !url;
+      }
+    };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+    else run();
+  }
+
   try {
+    applyFeedback(localStorage.getItem(FEEDBACK_CACHE_KEY));
     apply(JSON.parse(localStorage.getItem(CACHE_KEY)));
     applyIcon(localStorage.getItem(ICON_CACHE_KEY));
   } catch {}
@@ -77,10 +95,15 @@
         }
         meta.content = site.siteDescription;
       }
+      const feedback = !site.hideFeedback && typeof site.feedbackUrl === "string" &&
+        /^(https?:\/\/|mailto:)/i.test(site.feedbackUrl) ? site.feedbackUrl : null;
+      applyFeedback(feedback);
       const icon = iconUrl(site.appIcon);
       applyIcon(icon);
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify(theme));
+        if (feedback) localStorage.setItem(FEEDBACK_CACHE_KEY, feedback);
+        else localStorage.removeItem(FEEDBACK_CACHE_KEY);
         if (icon) localStorage.setItem(ICON_CACHE_KEY, icon);
         else localStorage.removeItem(ICON_CACHE_KEY);
       } catch {}
