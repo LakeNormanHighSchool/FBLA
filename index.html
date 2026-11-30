@@ -7,10 +7,15 @@
 <title>Club Site</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%91%A5</text></svg>">
 <style>
-  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2rem; min-height: 100vh; margin: 0; padding: 2rem 1rem; box-sizing: border-box; font-family: sans-serif; }
+  /* The page never scrolls: fit() below picks a column count for the tiles and
+     scales #fit so everything fills the window exactly. */
+  html, body { height: 100%; margin: 0; overflow: hidden; }
+  body { position: relative; font-family: sans-serif; }
+  #fit { position: absolute; top: 0; left: 0; transform-origin: 0 0; visibility: hidden; display: flex; flex-direction: column; align-items: center; gap: 2rem; padding: 2rem 1rem; box-sizing: border-box; }
+  #fit h1 { margin: 0; text-align: center; }
   /* No background until site.json turns customColors on, so an untouched site
      looks exactly as it did before. */
-  .links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3rem; padding: 2rem; border-radius: 12px; }
+  .links { display: grid; justify-items: center; align-items: center; gap: 3rem; padding: 2rem; border-radius: 12px; }
   a { text-decoration: none; text-align: center; color: inherit; }
   .icon { display: block; font-size: 6rem; }
   /* A custom icon image starts hidden — JS only shows it once site.json supplies a
@@ -26,6 +31,7 @@
 </style>
 </head>
 <body>
+  <main id="fit">
   <div id="site-banner" hidden></div>
   <img id="site-logo" alt="" hidden>
   <h1 id="site-title">Club Site</h1>
@@ -37,7 +43,53 @@
     <a data-page="rewards" href="rewards/index.html"><span class="icon">🏆</span><img class="icon" alt="">Rewards</a>
     <a data-page="resources" href="resources/index.html"><span class="icon">📚</span><img class="icon" alt="">Resources</a>
   </div>
+  </main>
   <script>
+    // Try every column count for the tiles, keep the one that lets the page be
+    // drawn biggest on this screen (wide rows on a laptop, two columns on a
+    // portrait phone), then scale and center #fit to fill the window.
+    function fit() {
+      const page = document.getElementById("fit");
+      const links = page.querySelector(".links");
+      const tiles = [...links.children].filter((t) => t.style.display !== "none");
+      const n = Math.max(tiles.length, 1);
+      const W = window.innerWidth, H = window.innerHeight;
+      page.style.transform = "none";
+      links.style.width = "max-content";
+      links.style.gridTemplateColumns = `repeat(${n}, max-content)`;
+      const tileW = Math.max(0, ...tiles.map((t) => t.offsetWidth));
+      const cs = getComputedStyle(page);
+      const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+      let best = null;
+      for (let c = 1; c <= n; c++) {
+        links.style.gridTemplateColumns = `repeat(${c}, ${tileW}px)`;
+        page.style.width = Math.max(links.offsetWidth, 320) + padX + "px";
+        const w = page.offsetWidth, h = page.offsetHeight;
+        const s = Math.min(W / w, H / h, 3);
+        const empty = (c - (n % c)) % c;
+        if (!best || s > best.s * 1.05 || (s > best.s * 0.95 && empty < best.empty)) {
+          best = { c, s, w, h, empty };
+        }
+      }
+      links.style.gridTemplateColumns = `repeat(${best.c}, ${tileW}px)`;
+      page.style.width = Math.max(links.offsetWidth, 320) + padX + "px";
+      const w = page.offsetWidth, h = page.offsetHeight;
+      const s = Math.min(W / w, H / h, 3);
+      page.style.transform = `translate(${(W - w * s) / 2}px, ${(H - h * s) / 2}px) scale(${s})`;
+      page.style.visibility = "visible";
+    }
+    let fitQueued = false;
+    function queueFit() {
+      if (fitQueued) return;
+      fitQueued = true;
+      requestAnimationFrame(() => { fitQueued = false; fit(); });
+    }
+    window.addEventListener("resize", queueFit);
+    // Logo/icon images change the layout size once they load.
+    document.addEventListener("load", (e) => { if (e.target.tagName === "IMG") queueFit(); }, true);
+    if (document.fonts) document.fonts.ready.then(queueFit);
+    fit();
+
     // Only http(s), mailto, and scheme-less (relative) URLs are allowed, so a
     // hand-edited home-links.json can't turn a tile into a javascript: link.
     function isSafeUrl(url) {
@@ -161,7 +213,8 @@
         const tile = document.querySelector(`.links a[data-page="${page}"]`);
         if (tile) tile.style.display = "none";
       }
-    }).catch(() => {}); // keep the hardcoded defaults above if this fails
+    }).catch(() => {}) // keep the hardcoded defaults above if this fails
+      .then(fit);
   </script>
   <span hidden aria-hidden="true" data-watermark>Created by ICLX (icecubelabs.xyz)</span>
 </body>
