@@ -209,7 +209,7 @@ const TEMPLATES = [
         { key: "iconRewards", label: "Awards icon image path", type: "text" },
         { key: "hideResources", label: "Hide Resources page", type: "checkbox" },
         { key: "iconResources", label: "Resources icon image path", type: "text" },
-        { key: "feedbackUrl", label: "Feedback link URL (e.g. a Google Form — leave empty to hide the Feedback button)", type: "text" },
+        { key: "feedbackUrl", label: "Feedback link URL (e.g. a Google Form — leave empty for the default form)", type: "text" },
         { key: "hideFeedback", label: "Hide Feedback link", type: "checkbox" },
         { key: "iconFeedback", label: "Feedback icon image path", type: "text" },
       ],
