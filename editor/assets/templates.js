@@ -183,6 +183,7 @@ const TEMPLATES = [
       dataPath: "site.json",
       fields: [
         { key: "title", label: "Site title", type: "text", required: true },
+        { key: "siteDescription", label: "Search engine description (one or two sentences about your club, shown under your site in Google)", type: "textarea" },
         { key: "showBanner", label: "Show announcement banner", type: "checkbox" },
         { key: "bannerText", label: "Banner message", type: "textarea" },
         { key: "bannerLink", label: "Banner link URL", type: "text" },
