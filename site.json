@@ -1,5 +1,5 @@
 {
-  "title": "Lake Norman High School",
+  "title": "Club Site",
   "showBanner": false,
   "bannerText": "",
   "bannerLink": "",
@@ -7,12 +7,12 @@
   "bannerBackground": "#ffcc00",
   "bannerTextColor": "#000000",
   "showIcons": true,
-  "logo": "assets/logo.png",
-  "logoBackground": "#25377b",
-  "customColors": true,
-  "pageBackground": "#25377b",
+  "logo": "",
+  "logoBackground": "#ffffff",
+  "customColors": false,
+  "pageBackground": "#ffffff",
   "linksBackground": "#ffffff",
-  "titleColor": "#ffffff",
+  "titleColor": "#000000",
   "linksTextColor": "#000000",
   "hideWhoWeAre": false,
   "iconWhoWeAre": "",
@@ -26,9 +26,9 @@
   "iconResources": "",
   "hideFeedback": false,
   "iconFeedback": "",
-  "themeColors": true,
-  "themePageBackground": "#25377b",
+  "themeColors": false,
+  "themePageBackground": "#e8ecf4",
   "themeBoxBackground": "#ffffff",
   "themeTextColor": "#000000",
-  "themeLinkColor": "#25377b"
+  "themeLinkColor": "#0645ad"
 }

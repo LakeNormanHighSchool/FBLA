@@ -1,7 +1,10 @@
 {
-  "photo": "assets/FblaLake.svg",
-  "mission": "Our mission is to empower students at Lake Norman High School to develop the leadership, business, technology, and professional skills needed to succeed in college, careers, and their communities. Through hands-on experiences, competitive events, community service, and collaboration, FBLA provides students with opportunities to turn their interests and ideas into real-world skills.",
+  "photo": "who-we-are/assets/photo.svg",
+  "mission": "We're a student-run club built around a shared interest \u2014 swap this line for what your club is actually about. We meet regularly, take on real projects, and give members hands-on experience and a genuine community, not just a line on a resume.",
   "reasons": [
-    "We believe students learn best when they have opportunities to apply what they learn in the classroom to real situations. FBLA allows members to explore careers in business, finance, entrepreneurship, cybersecurity, marketing, technology, and other fields while building skills that extend beyond academics."
+    "Officially recognized and chartered by our school's student government \u2014 a real organization with real standing, not an informal group chat.",
+    "We run a full, active calendar of meetings and events \u2014 see for yourself on the Calendar page.",
+    "We're led by an elected officer team you can actually reach \u2014 meet them on the Our Team page.",
+    "Open to every student \u2014 no prior experience or invitation required to join."
   ]
 }

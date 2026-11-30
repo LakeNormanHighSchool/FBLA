@@ -1,20 +1,26 @@
 [
   {
-    "photo": "",
-    "name": "Kathryn Cogdell",
-    "role": "Adviser",
-    "bio": "Primary Adviser of Lake Norman High School, State District Leader of NC_Northwest_High, State District Leader & Regional Board Member of NC_Northwest_Middle"
+    "photo": "about/assets/photos/president.svg",
+    "name": "Jordan Lee",
+    "role": "President",
+    "bio": "Runs meetings and represents the club to the school. Reach out with any general questions."
   },
   {
-    "photo": "",
-    "name": "Erica Davis",
-    "role": "Co-Adviser",
-    "bio": ""
+    "photo": "about/assets/photos/vice-president.svg",
+    "name": "Amara Osei",
+    "role": "Vice President",
+    "bio": "Steps in for the president and leads event planning."
   },
   {
-    "photo": "",
-    "name": "Liam Dumbrigue",
-    "role": "Copresident",
-    "bio": ""
+    "photo": "about/assets/photos/treasurer.svg",
+    "name": "Priya Nair",
+    "role": "Treasurer",
+    "bio": "Manages the budget and fundraiser proceeds."
+  },
+  {
+    "photo": "about/assets/photos/secretary.svg",
+    "name": "Sam Whitfield",
+    "role": "Secretary",
+    "bio": "Keeps meeting notes and handles club communications."
   }
 ]
