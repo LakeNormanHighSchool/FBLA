@@ -25,5 +25,10 @@
   "hideResources": false,
   "iconResources": "",
   "hideFeedback": false,
-  "iconFeedback": ""
+  "iconFeedback": "",
+  "themeColors": false,
+  "themePageBackground": "#e8ecf4",
+  "themeBoxBackground": "#ffffff",
+  "themeTextColor": "#000000",
+  "themeLinkColor": "#0645ad"
 }

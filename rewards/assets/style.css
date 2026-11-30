@@ -33,3 +33,8 @@
   font-size: 0.9rem;
   margin: 0;
 }
+
+/* Site-wide colors (see calender/assets/theme.js). */
+html.themed .date {
+  color: color-mix(in srgb, var(--text) 60%, transparent);
+}

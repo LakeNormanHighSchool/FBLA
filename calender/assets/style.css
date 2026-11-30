@@ -7,12 +7,14 @@ body {
 
 nav {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
   margin-bottom: 2rem;
 }
 
 nav a {
   color: inherit;
+  white-space: nowrap;
 }
 
 h1 {
@@ -50,4 +52,40 @@ ul#events li {
 .detail {
   color: #666;
   font-size: 0.95rem;
+}
+
+/* Site-wide colors from the editor's Colors card, switched on by theme.js
+   adding html.themed. The body (already the centered column) becomes a box
+   on the page background; grey helper text and dividers are derived from the
+   text color so they stay readable on any box color. */
+html.themed {
+  background: var(--page-bg);
+}
+
+html.themed body {
+  background: var(--box-bg);
+  color: var(--text);
+  border-radius: 12px;
+  margin: 2rem auto;
+  padding: 2rem;
+}
+
+@media (max-width: 44rem) {
+  html.themed body {
+    margin: 1rem;
+    padding: 1.5rem 1rem;
+  }
+}
+
+html.themed a {
+  color: var(--link);
+}
+
+html.themed .note,
+html.themed .detail {
+  color: color-mix(in srgb, var(--text) 60%, transparent);
+}
+
+html.themed ul#events li {
+  border-bottom-color: color-mix(in srgb, var(--text) 20%, transparent);
 }

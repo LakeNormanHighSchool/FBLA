@@ -48,3 +48,13 @@
   font-size: 0.9rem;
   margin: 0;
 }
+
+/* Site-wide colors (see calender/assets/theme.js). */
+html.themed .admin-card .admin-photo-placeholder {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+  color: color-mix(in srgb, var(--text) 40%, transparent);
+}
+
+html.themed .role {
+  color: color-mix(in srgb, var(--text) 60%, transparent);
+}

@@ -87,7 +87,9 @@ async function renderRecordEditor(container, config) {
   saveStatus.className = "status";
 
   saveButton.addEventListener("click", async () => {
-    const newRecord = {};
+    // Start from the loaded record so keys this form doesn't edit survive the
+    // save — site.json is shared by the Home Page and Colors cards.
+    const newRecord = { ...base };
     for (const f of fields) {
       if (f.type === "checkbox") {
         newRecord[f.key] = inputs[f.key].checked;

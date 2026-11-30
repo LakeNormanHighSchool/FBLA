@@ -216,6 +216,30 @@ const TEMPLATES = [
     }),
   },
   {
+    id: "colors",
+    name: "Colors",
+    description: "Site-wide colors for every page except the home page: puts each page's content in a box on a colored background, with box, text, and link colors.",
+    // Shares site.json with the Home Page card; record-editor.js keeps the
+    // keys this form doesn't list.
+    dataPath: "site.json",
+    scaffold: null,
+
+    renderEditor: (container, ctx) => renderRecordEditor(container, {
+      github: ctx.github,
+      dataPath: "site.json",
+      fields: [
+        { key: "themeColors", label: "Use custom colors on all pages (except home)", type: "checkbox" },
+        { key: "themePageBackground", label: "Page background color", type: "color", default: "#e8ecf4" },
+        { key: "themeBoxBackground", label: "Box background color", type: "color", default: "#ffffff" },
+        { key: "themeTextColor", label: "Text color", type: "color", default: "#000000" },
+        { key: "themeLinkColor", label: "Link color", type: "color", default: "#0645ad" },
+      ],
+      parse: (text) => JSON.parse(text),
+      serialize: (record) => JSON.stringify(record, null, 2),
+      commitMessage: "Update colors via editor",
+    }),
+  },
+  {
     id: "resources",
     name: "Resources",
     description: "Useful links for members: title, URL, description, and photo.",
