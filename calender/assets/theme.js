@@ -1,11 +1,15 @@
-// Site-wide colors for every page except the home page, set from the editor's
-// Colors card (the theme* keys in root site.json). When on, each page's
-// content sits in a box on a colored background — see html.themed in
-// calender/assets/style.css. Loaded in <head>; the last colors seen are
-// cached in localStorage and applied right away so the page doesn't flash
-// white while site.json loads.
+// Site-wide settings for every page except the home page (which does the
+// same inline in index.html), read from root site.json:
+// - Colors (the editor's Colors card, theme* keys): when on, each page's
+//   content sits in a box on a colored background — see html.themed in
+//   calender/assets/style.css.
+// - App icon (Home Page card, appIcon key): the browser tab icon and the icon
+//   used when someone adds the site to their phone's home screen.
+// Loaded in <head>; the last values seen are cached in localStorage and
+// applied right away so nothing flashes while site.json loads.
 (function () {
   const CACHE_KEY = "club-site-theme";
+  const ICON_CACHE_KEY = "club-site-icon";
   const isColor = (v) => typeof v === "string" && /^#[0-9a-f]{3,8}$/i.test(v);
   const root = document.documentElement;
 
@@ -21,8 +25,31 @@
     root.classList.add("themed");
   }
 
+  // site.json paths are relative to the site root; every page using this
+  // lives one folder below it. Only relative paths and http(s) URLs.
+  function iconUrl(path) {
+    if (typeof path !== "string" || !path) return null;
+    if (/^https?:\/\//i.test(path)) return path;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(path) || path.startsWith("/")) return null;
+    return `../${path}`;
+  }
+
+  function applyIcon(href) {
+    if (!href) return;
+    for (const rel of ["icon", "apple-touch-icon"]) {
+      let link = document.querySelector(`link[rel="${rel}"]`);
+      if (!link) {
+        link = document.createElement("link");
+        link.rel = rel;
+        document.head.append(link);
+      }
+      link.href = href;
+    }
+  }
+
   try {
     apply(JSON.parse(localStorage.getItem(CACHE_KEY)));
+    applyIcon(localStorage.getItem(ICON_CACHE_KEY));
   } catch {}
 
   // Every page using this lives one folder below the site root.
@@ -36,8 +63,12 @@
         link: isColor(site.themeLinkColor) ? site.themeLinkColor : "#0645ad",
       } : null;
       apply(theme);
+      const icon = iconUrl(site.appIcon);
+      applyIcon(icon);
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify(theme));
+        if (icon) localStorage.setItem(ICON_CACHE_KEY, icon);
+        else localStorage.removeItem(ICON_CACHE_KEY);
       } catch {}
     })
     .catch(() => {}); // keep whatever the cache applied

@@ -154,6 +154,19 @@
         banner.hidden = false;
       }
 
+      // Tab icon + home-screen icon (iOS reads apple-touch-icon, and Android
+      // Chrome falls back to it when there's no web app manifest).
+      if (site.appIcon && isSafeUrl(site.appIcon)) {
+        for (const rel of ["icon", "apple-touch-icon"]) {
+          let link = document.querySelector(`link[rel="${rel}"]`);
+          if (!link) {
+            link = document.createElement("link");
+            link.rel = rel;
+            document.head.append(link);
+          }
+          link.href = site.appIcon;
+        }
+      }
       if (site.title) {
         document.title = site.title;
         document.getElementById("site-title").textContent = site.title;

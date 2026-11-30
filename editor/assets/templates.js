@@ -173,7 +173,7 @@ const TEMPLATES = [
   {
     id: "site",
     name: "Home Page",
-    description: "Site title, temporary announcement banner, logo, per-option custom icons, page/box/text colors, and which home page tiles are shown.",
+    description: "Site title, temporary announcement banner, logo, app icon, per-option custom icons, page/box/text colors, and which home page tiles are shown.",
     dataPath: "site.json",
     // Already ships in every fork of Club-Site — nothing to create.
     scaffold: null,
@@ -192,6 +192,7 @@ const TEMPLATES = [
         { key: "showIcons", label: "Show icons", type: "checkbox" },
         { key: "logo", label: "Logo image path", type: "text" },
         { key: "logoBackground", label: "Logo background color", type: "color", default: "#ffffff" },
+        { key: "appIcon", label: "App icon image path (browser tab and phone home screen; a square PNG, ideally 180×180 or larger)", type: "text" },
         { key: "customColors", label: "Customize page colors", type: "checkbox" },
         { key: "pageBackground", label: "Page background color", type: "color", default: "#ffffff" },
         { key: "linksBackground", label: "Options box background color", type: "color", default: "#ffffff" },
