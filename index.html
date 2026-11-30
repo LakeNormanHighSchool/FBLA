@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="generator" content="Club-Site by ICLX (icecubelabs.xyz)">
 <title>Club Site</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%91%A5</text></svg>">
@@ -171,6 +172,29 @@
         document.title = site.title;
         document.getElementById("site-title").textContent = site.title;
       }
+      // Search engines: description + Organization structured data. Google
+      // renders JS, so these are indexed even though they're set here.
+      if (site.siteDescription) {
+        let meta = document.querySelector('meta[name="description"]');
+        if (!meta) {
+          meta = document.createElement("meta");
+          meta.name = "description";
+          document.head.append(meta);
+        }
+        meta.content = site.siteDescription;
+      }
+      const org = {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        name: site.title || document.title,
+        url: new URL("./", location.href).href,
+      };
+      if (site.logo && isSafeUrl(site.logo)) org.logo = new URL(site.logo, location.href).href;
+      if (site.siteDescription) org.description = site.siteDescription;
+      const ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.textContent = JSON.stringify(org).replace(/</g, "\\u003c");
+      document.head.append(ld);
       const icons = {
         "who-we-are": site.iconWhoWeAre,
         "calender": site.iconCalender,

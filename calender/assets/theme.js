@@ -5,6 +5,8 @@
 //   calender/assets/style.css.
 // - App icon (Home Page card, appIcon key): the browser tab icon and the icon
 //   used when someone adds the site to their phone's home screen.
+// - Search engines: the tab/search title becomes "<page> | <site title>",
+//   and the Home Page card's siteDescription becomes the meta description.
 // Loaded in <head>; the last values seen are cached in localStorage and
 // applied right away so nothing flashes while site.json loads.
 (function () {
@@ -63,6 +65,18 @@
         link: isColor(site.themeLinkColor) ? site.themeLinkColor : "#0645ad",
       } : null;
       apply(theme);
+      if (site.title && !document.title.endsWith(` | ${site.title}`)) {
+        document.title = `${document.title} | ${site.title}`;
+      }
+      if (site.siteDescription) {
+        let meta = document.querySelector('meta[name="description"]');
+        if (!meta) {
+          meta = document.createElement("meta");
+          meta.name = "description";
+          document.head.append(meta);
+        }
+        meta.content = site.siteDescription;
+      }
       const icon = iconUrl(site.appIcon);
       applyIcon(icon);
       try {
