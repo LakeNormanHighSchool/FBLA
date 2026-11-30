@@ -6,7 +6,8 @@
 // - App icon (Home Page card, appIcon key): the browser tab icon and the icon
 //   used when someone adds the site to their phone's home screen.
 // - Feedback link (Home Page card, feedbackUrl / hideFeedback): nav links
-//   marked data-feedback stay hidden unless a URL is set.
+//   marked data-feedback keep the default form in the HTML unless a URL
+//   overrides it, and are hidden when hideFeedback is on.
 // - Search engines: the tab/search title becomes "<page> | <site title>",
 //   and the Home Page card's siteDescription becomes the meta description.
 // Loaded in <head>; the last values seen are cached in localStorage and
@@ -52,14 +53,19 @@
     }
   }
 
-  // Shows the data-feedback nav links pointing at `url`, or hides them when
-  // there's none. Waits for the DOM, since this script runs in <head>.
-  function applyFeedback(url) {
+  // `setting` is "hide", an override URL, or null for the default form in
+  // the HTML. Waits for the DOM, since this script runs in <head>.
+  function applyFeedback(setting) {
     const run = () => {
       for (const a of document.querySelectorAll("a[data-feedback]")) {
-        if (url) a.href = url;
-        else a.removeAttribute("href");
-        a.hidden = !url;
+        // Remember the HTML's default so a later null can restore it (the
+        // cached setting is applied first, then the fresh one from site.json).
+        if (!a.dataset.defaultHref) a.dataset.defaultHref = a.getAttribute("href");
+        a.hidden = setting === "hide";
+        const url = setting && setting !== "hide" ? setting : a.dataset.defaultHref;
+        a.href = url;
+        if (/^https?:/i.test(url)) a.target = "_blank";
+        else a.removeAttribute("target");
       }
     };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
@@ -95,8 +101,9 @@
         }
         meta.content = site.siteDescription;
       }
-      const feedback = !site.hideFeedback && typeof site.feedbackUrl === "string" &&
-        /^(https?:\/\/|mailto:)/i.test(site.feedbackUrl) ? site.feedbackUrl : null;
+      const feedback = site.hideFeedback ? "hide"
+        : typeof site.feedbackUrl === "string" && /^(https?:\/\/|mailto:)/i.test(site.feedbackUrl) ? site.feedbackUrl
+        : null;
       applyFeedback(feedback);
       const icon = iconUrl(site.appIcon);
       applyIcon(icon);
