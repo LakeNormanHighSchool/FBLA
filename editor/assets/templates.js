@@ -147,7 +147,7 @@ const TEMPLATES = [
   },
   {
     id: "rewards",
-    name: "Rewards",
+    name: "Awards",
     description: "Recognition and awards given to members: who, what, when, and why.",
     dataPath: "rewards/awards.json",
     // Already ships in every fork of Club-Site — nothing to create.
@@ -165,7 +165,7 @@ const TEMPLATES = [
       ],
       parse: (text) => JSON.parse(text),
       serialize: (records) => JSON.stringify(records, null, 2),
-      commitMessage: "Update rewards via editor",
+      commitMessage: "Update awards via editor",
       reorder: true,
       prependNew: true,
     }),
@@ -205,8 +205,8 @@ const TEMPLATES = [
         { key: "iconCalender", label: "Calendar icon image path", type: "text" },
         { key: "hideAbout", label: "Hide Our Team page", type: "checkbox" },
         { key: "iconAbout", label: "Our Team icon image path", type: "text" },
-        { key: "hideRewards", label: "Hide Rewards page", type: "checkbox" },
-        { key: "iconRewards", label: "Rewards icon image path", type: "text" },
+        { key: "hideRewards", label: "Hide Awards page", type: "checkbox" },
+        { key: "iconRewards", label: "Awards icon image path", type: "text" },
         { key: "hideResources", label: "Hide Resources page", type: "checkbox" },
         { key: "iconResources", label: "Resources icon image path", type: "text" },
         { key: "hideFeedback", label: "Hide Feedback link", type: "checkbox" },

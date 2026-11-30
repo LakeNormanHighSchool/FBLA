@@ -85,6 +85,30 @@ class GitHubClient {
     return res.json();
   }
 
+  // Pulls the latest Club-Site template into this fork — the API version of
+  // GitHub's "Sync fork" button. Resolves to GitHub's reply ({ merge_type:
+  // "fast-forward" | "merge" | "none", message }). Errors carry a `kind`
+  // ("conflict", "cant-sync", "permission", "other") so the UI can explain
+  // them; githubError() isn't used since its 409 text is about saves.
+  async mergeUpstream() {
+    const res = await this.#request("merge-upstream", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ branch: this.branch }),
+    });
+    if (res.ok) return res.json();
+    let detail = "";
+    try { detail = (await res.json()).message || ""; } catch { /* ignore */ }
+    const kind = res.status === 409 ? "conflict"
+      : res.status === 422 ? "cant-sync"
+      : [401, 403, 404].includes(res.status) ? "permission"
+      : "other";
+    const err = new Error(detail || `GitHub API error ${res.status}`);
+    err.kind = kind;
+    err.status = res.status;
+    throw err;
+  }
+
   // Deletes a file — this call itself is the commit.
   async deleteFile(path, sha, message) {
     const res = await this.#request(`contents/${path}`, {

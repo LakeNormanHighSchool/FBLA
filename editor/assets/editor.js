@@ -45,22 +45,90 @@ async function checkForUpdate() {
 
     if (upstream && upstream.version > localVersion) {
       banner.innerHTML = "";
-      banner.append(document.createTextNode(
+      const text = document.createElement("p");
+      text.append(
         `A newer version of Club-Site is available (you have v${localVersion}, latest is v${upstream.version}). ` +
-        "To get new templates and fixes, sync your fork on GitHub (your fork's page → \"Sync fork\"), or see what's changed on ",
-      ));
-      const link = document.createElement("a");
-      link.href = `https://github.com/${UPSTREAM_OWNER}/${UPSTREAM_REPO}`;
-      link.target = "_blank";
-      link.rel = "noopener";
-      link.textContent = "the original repo";
-      banner.append(link, document.createTextNode("."));
+        "Updating brings in new features and fixes; your events, team, colors and other content stay as they are. See what's changed on ",
+        externalLink(`https://github.com/${UPSTREAM_OWNER}/${UPSTREAM_REPO}`, "the original repo"),
+        ".",
+      );
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "primary";
+      button.textContent = "Update now";
+      button.addEventListener("click", () => updateSite(upstream.version));
+      banner.append(text, button);
       banner.hidden = false;
     } else {
       banner.hidden = true;
     }
   } catch {
     banner.hidden = true; // don't block the picker on a failed check
+  }
+}
+
+function externalLink(href, text) {
+  const link = document.createElement("a");
+  link.href = href;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = text;
+  return link;
+}
+
+// "Update now": downloads a backup of the content, then syncs the fork with
+// the template through GitHub's merge-upstream API (same as "Sync fork").
+async function updateSite(latestVersion) {
+  const banner = document.getElementById("update-banner");
+  if (!confirm(
+    `Update your site to Club-Site v${latestVersion}?\n\n` +
+    "This updates the site's code only — your events, team, colors and other content aren't changed. " +
+    "A backup of your content will download first, just in case.",
+  )) return;
+
+  const button = banner.querySelector("button");
+  button.disabled = true;
+  button.textContent = "Updating…";
+
+  const show = (...parts) => {
+    banner.innerHTML = "";
+    const p = document.createElement("p");
+    p.append(...parts);
+    banner.append(p);
+    return p;
+  };
+  const forkLink = () => externalLink(`https://github.com/${github.owner}/${github.repo}`, "your site's GitHub page");
+
+  try {
+    await downloadBackup(github);
+    const result = await github.mergeUpstream();
+    if (result.merge_type === "none") {
+      show("Your site is already up to date.");
+      return;
+    }
+    show(`Updated to v${latestVersion}. Your site will redeploy in about a minute — then reload this editor to use the new version.`);
+    const reload = document.createElement("button");
+    reload.type = "button";
+    reload.textContent = "Reload editor";
+    reload.addEventListener("click", () => location.reload());
+    banner.append(reload);
+  } catch (err) {
+    if (err.kind === "conflict") {
+      show(
+        "This update conflicts with changes in your site's files, so it can't be applied automatically. " +
+        "Open ", forkLink(), " and use \"Sync fork\" there. Keep the backup that just downloaded in case you need to restore anything.",
+      );
+    } else if (err.kind === "cant-sync") {
+      show(`GitHub couldn't update this site automatically (${err.message}). Open `, forkLink(), " and use \"Sync fork\" there.");
+    } else if (err.kind === "permission") {
+      show(
+        "Your access token isn't allowed to do this. It needs Contents: read and write on this repository" +
+        (/workflow/i.test(err.message) ? ", and this update also needs the Workflows: read and write permission" : "") +
+        ". Or open ", forkLink(), " and use \"Sync fork\" there.",
+      );
+    } else {
+      show(`Update failed: ${err.message}. You can also open `, forkLink(), " and use \"Sync fork\" there.");
+    }
   }
 }
 

@@ -158,6 +158,14 @@ button:disabled {
   font-size: 0.9rem;
 }
 
+.update-banner p {
+  margin: 0 0 0.5rem;
+}
+
+.update-banner p:last-child {
+  margin-bottom: 0;
+}
+
 .backup-section {
   border-top: 1px solid #ddd;
   padding-top: 1.5rem;
