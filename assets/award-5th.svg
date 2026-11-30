@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>5th place</title>
+  <circle cx="50" cy="50" r="50" fill="#e3f4e1"/>
+  <path d="M41 50l-7 22 9-4 5 8 4-23z" fill="#22652d"/>
+  <path d="M59 50l7 22-9-4-5 8-4-23z" fill="#22652d"/>
+  <circle cx="50" cy="38" r="18" fill="#3a9d4a" stroke="#22652d" stroke-width="2.5"/>
+  <circle cx="50" cy="38" r="11.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="3 2.4"/>
+  <text x="50" y="88" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#22652d">5th</text>
+</svg>
