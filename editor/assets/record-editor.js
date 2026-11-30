@@ -27,7 +27,30 @@ async function renderRecordEditor(container, config) {
     status.textContent = err.message;
     return;
   }
+  // A record in the exact shape a save reads back from the form, so the
+  // merge in saveWithMerge sees untouched fields as unchanged.
+  function normalizeRecord(record) {
+    const normalized = { ...record };
+    for (const f of fields) {
+      const value = record[f.key];
+      if (f.type === "checkbox") normalized[f.key] = !!value;
+      else if (f.type === "lines") normalized[f.key] = (value || []).map((line) => String(line).trim()).filter(Boolean);
+      else normalized[f.key] = String(value || f.default || "").trim();
+    }
+    return normalized;
+  }
+
+  function fillInputs(record) {
+    for (const f of fields) {
+      const input = inputs[f.key];
+      if (f.type === "checkbox") input.checked = !!record[f.key];
+      else if (f.type === "lines") input.value = (record[f.key] || []).join("\n");
+      else input.value = record[f.key] || f.default || "";
+    }
+  }
+
   const record = file ? parse(file.text) : {};
+  let base = normalizeRecord(record);
   status.remove();
 
   const form = document.createElement("div");
@@ -44,18 +67,16 @@ async function renderRecordEditor(container, config) {
 
     if (isCheckbox) {
       label.className = "checkbox-field";
-      input.checked = !!record[f.key];
       label.append(input, document.createTextNode(f.label));
     } else {
       label.textContent = f.label + (f.required ? "" : " (optional)");
-      if (f.type === "lines") input.value = (record[f.key] || []).join("\n");
-      else input.value = record[f.key] || f.default || "";
       label.append(input);
     }
 
     form.append(label);
     inputs[f.key] = input;
   }
+  fillInputs(record);
 
   const saveButton = document.createElement("button");
   saveButton.type = "button";
@@ -87,9 +108,15 @@ async function renderRecordEditor(container, config) {
     saveButton.disabled = true;
     saveStatus.textContent = "Saving…";
     try {
-      const result = await github.putFile(dataPath, serialize(newRecord), file ? file.sha : undefined, commitMessage);
-      file = { text: serialize(newRecord), sha: result.content.sha };
-      saveStatus.textContent = "Saved. GitHub Pages will redeploy shortly.";
+      const result = await saveWithMerge({
+        github, dataPath, file, base, mine: newRecord, serialize, commitMessage,
+        parse: (text) => normalizeRecord(parse(text)),
+        merge: mergeRecord,
+      });
+      file = result.file;
+      base = result.saved;
+      if (result.merged) fillInputs(base);
+      saveStatus.textContent = saveStatusText(result);
     } catch (err) {
       saveStatus.textContent = err.message;
     }

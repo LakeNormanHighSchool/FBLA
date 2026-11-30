@@ -22,7 +22,18 @@ async function renderListEditor(container, config) {
     status.textContent = err.message;
     return;
   }
+  // Records in the exact shape a save produces from the form, so the merge
+  // in saveWithMerge sees untouched rows as unchanged.
+  function normalizeRecord(record) {
+    const values = toValues ? toValues(record) : record;
+    const trimmed = {};
+    for (const f of fields) trimmed[f.key] = String(values[f.key] || "").trim();
+    const normalized = fromValues ? fromValues(trimmed) : trimmed;
+    return idKey && record[idKey] ? { [idKey]: record[idKey], ...normalized } : normalized;
+  }
+
   const records = file ? parse(file.text) : [];
+  let base = records.map(normalizeRecord);
   status.remove();
 
   const list = document.createElement("div");
@@ -182,12 +193,22 @@ async function renderListEditor(container, config) {
     saveButton.disabled = true;
     saveStatus.textContent = "Saving…";
     try {
-      const result = await github.putFile(dataPath, serialize(newRecords), file ? file.sha : undefined, commitMessage);
-      file = { text: serialize(newRecords), sha: result.content.sha };
-      saveStatus.textContent = "Saved. GitHub Pages will redeploy shortly.";
-      // Each occurrence is now its own saved record — clear the tag so a
-      // later save in this session doesn't regenerate the whole series again.
-      for (const row of rows) row._repeat = null;
+      const result = await saveWithMerge({
+        github, dataPath, file, base, mine: newRecords, serialize, commitMessage,
+        parse: (text) => parse(text).map(normalizeRecord),
+        merge: (b, m, t) => mergeList(b, m, t, idKey),
+      });
+      file = result.file;
+      base = result.saved;
+      // Redraw from what was committed: shows anything merged in from
+      // someone else, and turns each repeat occurrence and new row into its
+      // own row with its saved id, so a later save doesn't regenerate them.
+      list.innerHTML = "";
+      for (const r of base) {
+        if (idKey) taken.add(r[idKey]);
+        addRow(r);
+      }
+      saveStatus.textContent = saveStatusText(result);
     } catch (err) {
       saveStatus.textContent = err.message;
     }

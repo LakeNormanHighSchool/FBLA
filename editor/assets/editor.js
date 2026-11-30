@@ -105,7 +105,10 @@ function openPicker() {
     });
 }
 
+let currentTemplate = null;
+
 function openTemplate(template) {
+  currentTemplate = template;
   showScreen("editor-screen");
   document.getElementById("editor-title").textContent = template.name;
   template.renderEditor(document.getElementById("editor-container"), { github });
@@ -125,6 +128,12 @@ document.getElementById("connect-form").addEventListener("submit", (e) => {
 });
 
 document.getElementById("back-to-picker").addEventListener("click", openPicker);
+// Re-fetches the open template's data from GitHub, e.g. to pick up a change
+// another officer just saved. Anything unsaved in the form is discarded.
+document.getElementById("refresh-editor").addEventListener("click", () => {
+  if (!confirm("Reload the latest version from GitHub? Any unsaved changes here will be lost.")) return;
+  openTemplate(currentTemplate);
+});
 document.getElementById("disconnect").addEventListener("click", () => {
   if (!confirm("Disconnect from GitHub? You'll need to re-enter your token to reconnect.")) return;
   localStorage.removeItem(STORAGE_KEY);

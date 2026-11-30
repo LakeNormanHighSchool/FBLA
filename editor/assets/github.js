@@ -26,6 +26,9 @@ class GitHubClient {
   async #request(path, options = {}) {
     const res = await fetch(`https://api.github.com/repos/${this.owner}/${this.repo}/${path}`, {
       ...options,
+      // GitHub's contents API is cacheable for 60s; a cached GET hands back
+      // a stale sha and the next save 409s against our own last commit.
+      cache: "no-store",
       headers: {
         Authorization: `Bearer ${this.token}`,
         Accept: "application/vnd.github+json",
@@ -101,7 +104,9 @@ async function githubError(res) {
     return new Error(`GitHub rejected the token (${res.status}). Check it has Contents read/write on this repo.`);
   }
   if (res.status === 409) {
-    return new Error("Someone else saved a change first — reload and try again.");
+    const err = new Error("The file kept changing while saving — try again.");
+    err.status = 409;
+    return err;
   }
   return new Error(`GitHub API error ${res.status}${detail ? `: ${detail}` : ""}`);
 }
