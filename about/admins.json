@@ -1,26 +1,62 @@
 [
   {
-    "photo": "about/assets/photos/president.svg",
-    "name": "Jordan Lee",
-    "role": "President",
-    "bio": "Runs meetings and represents the club to the school. Reach out with any general questions."
+    "photo": "https://www.dropbox.com/scl/fi/lvyf5mevpf89lh4zate0x/cogdell.png?rlkey=fms23defcwue7p16kcm73f429&st=emm6zixm&dl=1",
+    "name": "Kathryn Cogdell",
+    "role": "Adviser",
+    "bio": "Primary Adviser of Lake Norman High School, State District Leader of NC_Northwest_High, State District Leader & Regional Board Member of NC_Northwest_Middle"
   },
   {
-    "photo": "about/assets/photos/vice-president.svg",
-    "name": "Amara Osei",
-    "role": "Vice President",
-    "bio": "Steps in for the president and leads event planning."
+    "photo": "https://www.dropbox.com/scl/fi/rgi5259pu5hwevpj0817t/davis.png?rlkey=j9ifudwfl6x0ece2u8pn8x3gi&st=vvxd7yxf&dl=1",
+    "name": "Erica Davis",
+    "role": "Co-Adviser",
+    "bio": ""
   },
   {
-    "photo": "about/assets/photos/treasurer.svg",
-    "name": "Priya Nair",
-    "role": "Treasurer",
-    "bio": "Manages the budget and fundraiser proceeds."
+    "photo": "https://www.dropbox.com/scl/fi/zcdc28d9twy6b4isqnrff/co-pres.jpg?rlkey=smhw36bv3d7c54rp83ijhbjir&st=jn3hrhcv&dl=1",
+    "name": "Makayla Bolton",
+    "role": "Co-president",
+    "bio": ""
   },
   {
-    "photo": "about/assets/photos/secretary.svg",
-    "name": "Sam Whitfield",
-    "role": "Secretary",
-    "bio": "Keeps meeting notes and handles club communications."
+    "photo": "",
+    "name": "Ananya",
+    "role": "VP. Public Relations",
+    "bio": ""
+  },
+  {
+    "photo": "https://www.dropbox.com/scl/fi/2hbxmsdr7cljxbj7w3bcx/Bhavani.jpeg?rlkey=ip8q6aqgby7l6xqwryfbmteoo&st=nhn2hk51&dl=1",
+    "name": "Bhavani Samhitha Medishetty",
+    "role": "VP. Chapter Records",
+    "bio": ""
+  },
+  {
+    "photo": "",
+    "name": "Cody Juiris",
+    "role": "VP. Club Activities",
+    "bio": ""
+  },
+  {
+    "photo": "https://www.dropbox.com/scl/fi/w2jfb3gep8xh6cc2otcmf/liam.jpg?rlkey=x1tojao3f4tl8nvgfchgis2cp&st=sfemkl3y&dl=1",
+    "name": "Liam Dumbrigue",
+    "role": "Co-president",
+    "bio": ""
+  },
+  {
+    "photo": "",
+    "name": "Landon Loughnane",
+    "role": "VP. Community Service",
+    "bio": ""
+  },
+  {
+    "photo": "https://www.dropbox.com/scl/fi/n8pjcdpf1lovgbgwzbdcv/nayla.png?rlkey=f8v1xai7itr42e2uqnggmz1ht&st=v5x3qooh&dl=1",
+    "name": "Nayla Sharma",
+    "role": "NC FBLA Parlimentarian",
+    "bio": ""
+  },
+  {
+    "photo": "https://www.dropbox.com/scl/fi/b68tfgkkpi1hfgzaak3u9/nandon.png?rlkey=ayzj8bf57fep2jba0cxpama0g&st=o7at2gvk&dl=1",
+    "name": "Gaurinandan Kannappan",
+    "role": "VP. Northwest FBLA",
+    "bio": ""
   }
 ]
