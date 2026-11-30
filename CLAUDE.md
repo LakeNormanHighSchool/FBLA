@@ -41,11 +41,11 @@ The folder is spelled `calender` (sic) everywhere — paths, template ids, `site
 - `backup.js` — download/restore all template data files, driven by the `TEMPLATES` list.
 - `editor.js` — connect → picker → editor screens; also an update check comparing the fork's `info.json` `version` against upstream `ice1man/Club-Site`.
 
-Adding a new template site means: a new top-level folder + data file, a `TEMPLATES` entry, a tile in root `index.html` (plus `hide*`/`icon*` keys in `site.json` and the Home Page template's fields), and nav links on the other pages. Every page except the home page also loads `calender/assets/theme.js` in its `<head>` (site-wide colors from the editor's Colors card — the `theme*` keys in `site.json`, styled by `html.themed` rules in the shared stylesheet).
+Adding a new template site means: a new top-level folder + data file, a `TEMPLATES` entry, a tile in root `index.html` (plus `hide*`/`icon*` keys in `site.json` and the Home Page template's fields), and nav links on the other pages. Every page except the home page also loads `calender/assets/theme.js` in its `<head>` (site-wide colors from the editor's Colors card — the `theme*` keys in `site.json`, styled by `html.themed` rules in the shared stylesheet) and the `appIcon` tab/home-screen icon; `index.html` applies `appIcon` inline.
 
 **ICS handling:** `calender/assets/ics.js` is a hand-written parser/serializer for a deliberately small iCalendar subset (see `docs/calender/data-format.md`), shared by the calendar page and the editor (`editor/index.html` loads `../calender/assets/ics.js`). Key rules: floating local times with no timezone handling; all-day `DTEND` is exclusive in the file but inclusive in the parsed object; no `RRULE` — "repeating events" in the editor generate independent `VEVENT`s, each with its own stable `UID`.
 
 ## Versioning conventions
 
-- **Cache-busting:** every local `<script src>` / stylesheet `href` carries a shared `?v=N` query string (currently `?v=18`). Whenever any `.js` or `.css` file under an `assets/` folder changes, bump `N` **everywhere it appears across all HTML pages** (one shared number). Data files (`*.json`, `events.ics`) are never versioned.
+- **Cache-busting:** every local `<script src>` / stylesheet `href` carries a shared `?v=N` query string (currently `?v=19`). Whenever any `.js` or `.css` file under an `assets/` folder changes, bump `N` **everywhere it appears across all HTML pages** (one shared number). Data files (`*.json`, `events.ics`) are never versioned.
 - **`info.json` `version`:** the release number forks compare against upstream to show the editor's "update available" banner. Bump it for changes clubs should sync (new templates/features), not for content edits.
