@@ -26,9 +26,9 @@
   "iconResources": "",
   "hideFeedback": false,
   "iconFeedback": "",
-  "themeColors": false,
-  "themePageBackground": "#e8ecf4",
+  "themeColors": true,
+  "themePageBackground": "#25377b",
   "themeBoxBackground": "#ffffff",
   "themeTextColor": "#000000",
-  "themeLinkColor": "#0645ad"
+  "themeLinkColor": "#25377b"
 }
