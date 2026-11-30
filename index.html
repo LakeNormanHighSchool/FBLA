@@ -40,7 +40,7 @@
     <a data-page="who-we-are" href="who-we-are/index.html"><span class="icon">🏛️</span><img class="icon" alt="">Who We Are</a>
     <a data-page="calender" href="calender/index.html"><span class="icon">📅</span><img class="icon" alt="">Calender</a>
     <a data-page="about" href="about/index.html"><span class="icon">👥</span><img class="icon" alt="">Our Team</a>
-    <a data-page="feedback" href="https://docs.google.com/forms/d/e/1FAIpQLScT0h3Ph6hrFQA-VgD-CpNsoy3BcX07mN5oRUob7Sc38rM9gg/viewform?usp=publish-editor" target="_blank" rel="noopener"><span class="icon">📝</span><img class="icon" alt="">Feedback</a>
+    <a data-page="feedback" style="display:none"><span class="icon">📝</span><img class="icon" alt="">Feedback</a>
     <a data-page="rewards" href="rewards/index.html"><span class="icon">🏆</span><img class="icon" alt="">Awards</a>
     <a data-page="resources" href="resources/index.html"><span class="icon">📚</span><img class="icon" alt="">Resources</a>
   </div>
@@ -236,6 +236,17 @@
         if (site.linksTextColor) {
           document.querySelectorAll(".links a").forEach((a) => a.style.color = site.linksTextColor);
         }
+      }
+      // Feedback tile: hidden until site.json gives it a destination (the Home
+      // Page card's "Feedback link URL"); hideFeedback below still wins.
+      if (isSafeUrl(site.feedbackUrl)) {
+        const tile = document.querySelector('.links a[data-page="feedback"]');
+        tile.href = site.feedbackUrl;
+        if (/^https?:/i.test(site.feedbackUrl)) {
+          tile.target = "_blank";
+          tile.rel = "noopener";
+        }
+        tile.style.display = "";
       }
       const hidden = {
         "who-we-are": site.hideWhoWeAre,
