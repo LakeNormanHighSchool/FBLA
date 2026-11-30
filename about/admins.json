@@ -1,18 +1,18 @@
 [
   {
-    "photo": "https://www.dropbox.com/scl/fi/lvyf5mevpf89lh4zate0x/cogdell.png?rlkey=fms23defcwue7p16kcm73f429&st=emm6zixm&dl=1",
+    "photo": "assets/cogdell.jpg",
     "name": "Kathryn Cogdell",
     "role": "Adviser",
     "bio": "Primary Adviser of Lake Norman High School, State District Leader of NC_Northwest_High, State District Leader & Regional Board Member of NC_Northwest_Middle"
   },
   {
-    "photo": "https://www.dropbox.com/scl/fi/rgi5259pu5hwevpj0817t/davis.png?rlkey=j9ifudwfl6x0ece2u8pn8x3gi&st=vvxd7yxf&dl=1",
+    "photo": "assets/davis.jpg",
     "name": "Erica Davis",
     "role": "Co-Adviser",
     "bio": ""
   },
   {
-    "photo": "https://www.dropbox.com/scl/fi/zcdc28d9twy6b4isqnrff/co-pres.jpg?rlkey=smhw36bv3d7c54rp83ijhbjir&st=jn3hrhcv&dl=1",
+    "photo": "assets/co-pres.jpg",
     "name": "Makayla Bolton",
     "role": "Co-president",
     "bio": ""
@@ -24,7 +24,7 @@
     "bio": ""
   },
   {
-    "photo": "https://www.dropbox.com/scl/fi/2hbxmsdr7cljxbj7w3bcx/Bhavani.jpeg?rlkey=ip8q6aqgby7l6xqwryfbmteoo&st=nhn2hk51&dl=1",
+    "photo": "assets/bhavani.jpg",
     "name": "Bhavani Samhitha Medishetty",
     "role": "VP. Chapter Records",
     "bio": ""
@@ -36,7 +36,7 @@
     "bio": ""
   },
   {
-    "photo": "https://www.dropbox.com/scl/fi/w2jfb3gep8xh6cc2otcmf/liam.jpg?rlkey=x1tojao3f4tl8nvgfchgis2cp&st=sfemkl3y&dl=1",
+    "photo": "assets/liam.jpg",
     "name": "Liam Dumbrigue",
     "role": "Co-president",
     "bio": ""
@@ -48,13 +48,13 @@
     "bio": ""
   },
   {
-    "photo": "https://www.dropbox.com/scl/fi/n8pjcdpf1lovgbgwzbdcv/nayla.png?rlkey=f8v1xai7itr42e2uqnggmz1ht&st=v5x3qooh&dl=1",
+    "photo": "assets/nayla.jpg",
     "name": "Nayla Sharma",
     "role": "NC FBLA Parlimentarian",
     "bio": ""
   },
   {
-    "photo": "https://www.dropbox.com/scl/fi/b68tfgkkpi1hfgzaak3u9/nandon.png?rlkey=ayzj8bf57fep2jba0cxpama0g&st=o7at2gvk&dl=1",
+    "photo": "assets/nandon.jpg",
     "name": "Gaurinandan Kannappan",
     "role": "VP. Northwest FBLA",
     "bio": ""
