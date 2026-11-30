@@ -31,5 +31,6 @@
   "themeBoxBackground": "#ffffff",
   "themeTextColor": "#000000",
   "themeLinkColor": "#25377b",
-  "appIcon": "assets/FBLA_hs.png"
+  "appIcon": "assets/FBLA_hs.png",
+  "siteDescription": "Lake Norman High School FBLA helps students build leadership, business, and technology skills through competitive events, community service, and real-world experience. See our events, officers, and how to join."
 }
