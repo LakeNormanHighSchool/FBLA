@@ -30,5 +30,6 @@
   "themePageBackground": "#25377b",
   "themeBoxBackground": "#ffffff",
   "themeTextColor": "#000000",
-  "themeLinkColor": "#25377b"
+  "themeLinkColor": "#25377b",
+  "appIcon": "assets/FBLA_hs.png"
 }
