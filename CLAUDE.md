@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-Club-Site is a template repo a student club forks to get a free static website on GitHub Pages. There is **no build step, no package manager, no tests, no linter, and no dependencies** — just plain HTML/CSS/vanilla JS served as-is. `.github/workflows/static.yml` uploads the entire repo root to Pages on every push to `main`.
+Club-Site is a template repo a student club forks to get a free static website on GitHub Pages. There is **no build step, no package manager, no tests, no linter, and no dependencies** — just plain HTML/CSS/vanilla JS served as-is. `.github/workflows/static.yml` uploads the entire repo root to Pages on every push to `main`. Before uploading, it generates `sitemap.xml` and `robots.txt` (not committed — the absolute URLs come from `actions/configure-pages`' `base_url`, which differs per fork); pages hidden via `site.json` `hide*` flags are omitted. Keep its page list in step when adding a template site.
 
 To run locally, serve the repo root over HTTP (pages `fetch()` their data files, so `file://` won't work):
 
