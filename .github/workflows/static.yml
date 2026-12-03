@@ -44,12 +44,12 @@ jobs:
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
+          # Custom domains without "Enforce HTTPS" report http://, but Pages
+          # (and proxies like Cloudflare) serve them over HTTPS, so always list
+          # the https:// URLs. (Probing from the runner is unreliable: proxies
+          # may block Actions IPs.)
           base="${BASE_URL%/}"
-          # Custom domains without "Enforce HTTPS" report http://; list the
-          # https:// URLs instead whenever the site answers over HTTPS.
-          if [[ "$base" == http://* ]] && curl -sfI --max-time 10 "https://${base#http://}/" >/dev/null; then
-            base="https://${base#http://}"
-          fi
+          base="https://${base#http://}"
           hidden() { [ "$(jq -r --arg k "$1" '.[$k] // false' site.json 2>/dev/null)" = "true" ]; }
           lastmod() { git log -1 --format=%cs -- "$@"; }
           entry() { # entry <url path> <files that make up the page...>
