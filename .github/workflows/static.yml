@@ -31,8 +31,45 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Full history so the sitemap can date each page by its last commit
+          fetch-depth: 0
       - name: Setup Pages
+        id: pages
         uses: actions/configure-pages@v5
+      - name: Generate sitemap.xml and robots.txt
+        # Built at deploy time because the site URL differs per fork
+        # (user.github.io/repo or a custom domain). Pages hidden on the home
+        # page via site.json's hide* flags are left out; the editor is never listed.
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          # Custom domains without "Enforce HTTPS" report http://, but Pages
+          # (and proxies like Cloudflare) serve them over HTTPS, so always list
+          # the https:// URLs. (Probing from the runner is unreliable: proxies
+          # may block Actions IPs.)
+          base="${BASE_URL%/}"
+          base="https://${base#http://}"
+          hidden() { [ "$(jq -r --arg k "$1" '.[$k] // false' site.json 2>/dev/null)" = "true" ]; }
+          lastmod() { git log -1 --format=%cs -- "$@"; }
+          entry() { # entry <url path> <files that make up the page...>
+            local path="$1"; shift
+            printf '  <url><loc>%s%s</loc><lastmod>%s</lastmod></url>\n' "$base" "$path" "$(lastmod "$@")"
+          }
+          {
+            echo '<?xml version="1.0" encoding="UTF-8"?>'
+            echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            entry / index.html site.json home-links.json
+            hidden hideWhoWeAre  || entry /who-we-are/ who-we-are
+            hidden hideCalender  || { entry /calender/ calender/index.html calender/events.ics
+                                      entry /calender/past.html calender/past.html calender/events.ics; }
+            hidden hideAbout     || entry /about/ about
+            hidden hideRewards   || entry /rewards/ rewards
+            hidden hideResources || entry /resources/ resources
+            echo '</urlset>'
+          } > sitemap.xml
+          printf 'User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n' "$base" > robots.txt
+          cat sitemap.xml robots.txt
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
