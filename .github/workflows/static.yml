@@ -45,6 +45,11 @@ jobs:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           base="${BASE_URL%/}"
+          # Custom domains without "Enforce HTTPS" report http://; list the
+          # https:// URLs instead whenever the site answers over HTTPS.
+          if [[ "$base" == http://* ]] && curl -sfI --max-time 10 "https://${base#http://}/" >/dev/null; then
+            base="https://${base#http://}"
+          fi
           hidden() { [ "$(jq -r --arg k "$1" '.[$k] // false' site.json 2>/dev/null)" = "true" ]; }
           lastmod() { git log -1 --format=%cs -- "$@"; }
           entry() { # entry <url path> <files that make up the page...>
